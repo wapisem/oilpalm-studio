@@ -1,0 +1,37 @@
+flowchart TD
+  subgraph OFFLINE[Offline preparation and training]
+    A[Source collection: Mendeley, Zenodo and ScienceDB] --> B[Verify files and SHA-256 uniqueness; map six fruit grades]
+    B --> C[10,000 image samples; includes 4,821 annotation crops]
+    C --> D[Group ScienceDB recording prefixes; stratified group folds, seed 42]
+    D --> E[Freeze train 5,909, validation 1,988, test 2,103]
+    E --> F[EXIF-aware RGB; resize 224 x 224; extract 700 fixed features]
+    F --> G[Fit balanced XGBoost candidate settings on training only]
+    G --> H[Compare validation macro F1; choose best settings]
+    H --> I[Refit on train plus validation: 7,897 samples]
+    I --> J[Evaluate held-out test once: 2,103 samples]
+    J --> K[Save model, label encoder, feature metadata and evaluation reports]
+    E -->|Training partition only| P[Deterministic sample: maximum 150 references per grade]
+    P --> Q[EXIF-aware RGB; resize 224 x 224; RGB and HSV histograms]
+    Q --> R[Average reference histograms and colour summaries per grade]
+    R --> S[Save colour_profiles.json with split provenance]
+  end
+  subgraph LIVE[Live fruit-only website]
+    U[Upload single fruit photo or batch; automatic analysis] --> V{Readable image and valid size?}
+    V -->|No| W[Show error; exclude file; retry or process next batch file]
+    W --> U
+    V -->|Yes| X[Correct EXIF orientation; RGB image; load saved artifacts]
+    X --> Y[Resize to 224 x 224; extract saved 700-feature order]
+    Y --> Z[XGBoost predicts six grades; highest uncalibrated class score]
+    X --> AA[RGB and HSV summaries and histograms; hue-saturation colour wheel]
+    AA --> AB[Compare training-only reference histograms; six independent colour similarity scores]
+    Z --> AC[Show model result, RGB/HSV graphs, colour wheel and grade similarities]
+    AB --> AC
+    AC --> AD[Harvest guidance; below 60% model confidence: retake and manual review]
+    AD --> AE{User upload with a new session/input signature?}
+    AE -->|Yes| AF[Append prediction history once]
+    AE -->|No or demonstration| AG[Display result; skip history append]
+    AF --> AH[Colour/result CSV and assessment PDF downloads]
+    AG --> AH
+  end
+  K -. Saved classifier artifacts .-> X
+  S -. Saved colour references .-> AB

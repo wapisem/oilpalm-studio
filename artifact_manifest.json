@@ -1,0 +1,16 @@
+{
+  "models_match_local_source": true,
+  "model_sha256": {
+    "models/backbones/dinov2_vits14_frozen_backbone.pt": "6b5a0db9e8ef4094aafbb1142235e65ac37d94187847e635f93a86d646c6064a",
+    "models/backbones/efficientnet_b0_finetuned_learned_backbone.pt": "4e84cc0a9fdf62aeba06df46eee8f6dc7ed4465debfa33de523d8b5c632dbc18",
+    "models/backbones/resnet18_finetuned_learned_backbone.pt": "50d0713c0b5aff1ca51005c43f1269a66a6277e8e946d561036596f36e9710e8",
+    "models/fruit_domain_v1/backbone.pt": "d75d3ec40aac080a948266e318d25a6fbd1875a81bad0954926628b22617adb8",
+    "models/fruit_domain_v1/model.pkl": "abc8fd3bcc116ab4d975672fab73073485db5fa9aca1b851501fec1959efe0fb",
+    "models/fruit_domain_v1/training_report.json": "f9e073a65e085fbeaddd0d374091ad048f256242dda0b294fcbbbc223ead2cfa",
+    "models/ripeness_10k/colour_profiles.json": "822b5af8aad6f179041c1501ee2a4b1991362077de700d1498d2dff49e75f533",
+    "models/ripeness_fusion_v1/classification_report.csv": "abf3e3820ab66898a8837f04ec949305d016170d4da301d9a1bd144107781316",
+    "models/ripeness_fusion_v1/fusion_model.joblib": "c1d2f6be1b6353db3ecf4413b05455696637d1c264b8a341f92e2da9ea5ef28b",
+    "models/ripeness_fusion_v1/test_predictions.csv": "59219efbfd9576af7520a75a9a57c0581878ff2953c9752b24124756c3ca506d",
+    "models/ripeness_fusion_v1/training_report.json": "e753e0b76402c1a6850a5eacff3bc9d72f43325acb2ed332e15533a53b289a92"
+  }
+}

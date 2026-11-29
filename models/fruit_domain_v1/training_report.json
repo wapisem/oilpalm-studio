@@ -1,0 +1,134 @@
+{
+  "version": "fruit_domain_v1",
+  "seed": 20261029,
+  "selected": {
+    "C": 0.01,
+    "threshold": 0.5,
+    "samples": 1220,
+    "fruit_acceptance": 1.0,
+    "unrelated_rejection": 1.0,
+    "balanced_accuracy": 1.0,
+    "confusion_matrix_nonfruit_fruit": [
+      [
+        620,
+        0
+      ],
+      [
+        0,
+        600
+      ]
+    ]
+  },
+  "protocol": "Fit train only. Select C and threshold on validation only; test once. Existing fruit/leaf group partitions preserved. Synthetic seed groups held out; generator templates shared across splits. Exact-byte and exact-pixel duplicates removed.",
+  "split_counts": {
+    "test:0": 1119,
+    "test:1": 2102,
+    "train:0": 3420,
+    "train:1": 1800,
+    "validation:0": 620,
+    "validation:1": 600
+  },
+  "test": {
+    "samples": 3221,
+    "fruit_acceptance": 1.0,
+    "unrelated_rejection": 1.0,
+    "balanced_accuracy": 1.0,
+    "confusion_matrix_nonfruit_fruit": [
+      [
+        1119,
+        0
+      ],
+      [
+        0,
+        2102
+      ]
+    ]
+  },
+  "by_test_kind": {
+    "cifar100": {
+      "samples": 999,
+      "accepted": 0,
+      "acceptance": 0.0
+    },
+    "leaf_without_bunch": {
+      "samples": 60,
+      "accepted": 0,
+      "acceptance": 0.0
+    },
+    "oil_palm_damaged": {
+      "samples": 365,
+      "accepted": 365,
+      "acceptance": 1.0
+    },
+    "oil_palm_empty": {
+      "samples": 278,
+      "accepted": 278,
+      "acceptance": 1.0
+    },
+    "oil_palm_overripe": {
+      "samples": 365,
+      "accepted": 365,
+      "acceptance": 1.0
+    },
+    "oil_palm_partially_ripe": {
+      "samples": 365,
+      "accepted": 365,
+      "acceptance": 1.0
+    },
+    "oil_palm_ripe": {
+      "samples": 365,
+      "accepted": 365,
+      "acceptance": 1.0
+    },
+    "oil_palm_unripe": {
+      "samples": 364,
+      "accepted": 364,
+      "acceptance": 1.0
+    },
+    "synthetic_document": {
+      "samples": 60,
+      "accepted": 0,
+      "acceptance": 0.0
+    }
+  },
+  "sources": [
+    {
+      "name": "Existing three-source fruit collection",
+      "manifest": "models/ripeness_10k/split_manifest.csv"
+    },
+    {
+      "name": "CIFAR-100",
+      "url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "download": "https://huggingface.co/datasets/uoft-cs/cifar100/resolve/main/cifar100/",
+      "sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "citation": "Alex Krizhevsky. Learning Multiple Layers of Features from Tiny Images. 2009."
+    },
+    {
+      "name": "Oil-palm leaves without fruit bunches",
+      "url": "https://data.mendeley.com/datasets/cp65skff89/1"
+    },
+    {
+      "name": "Procedural engineering documents",
+      "generator": "train_fruit_domain.py:document_example"
+    }
+  ],
+  "limitations": [
+    "Research input screening, not an object-localization detector or a guarantee.",
+    "CIFAR-100 photos are 32x32; high-resolution everyday objects need more external evaluation.",
+    "Exact-pixel deduplication does not prove absence of perceptual duplicates in CIFAR.",
+    "Existing fruit split includes annotation crops and repeated-capture groups, not independent farms.",
+    "May reject valid unusual fruit photos or accept unseen unrelated objects.",
+    "Binary screening and six-class grading have separate evaluations; original grading accuracy is unchanged."
+  ],
+  "model": "Logistic regression on frozen ImageNet ResNet18 features",
+  "feature_count": 512,
+  "artifact_sha256": {
+    "model.pkl": "abc8fd3bcc116ab4d975672fab73073485db5fa9aca1b851501fec1959efe0fb",
+    "backbone.pt": "d75d3ec40aac080a948266e318d25a6fbd1875a81bad0954926628b22617adb8",
+    "split_manifest.csv": "736b9b520bc84d0214a7f45597de638b4a36110c97cddebf31ab37f7c9609c2c",
+    "test_predictions.csv": "8b32f6d290b22afef9539836e0b3a3d76e3c8042b4bd1799c346550308a49bdf"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "version": "Ripeness_Feature_Fusion_2026-11-08",
+  "model": "Feature fusion SVM",
+  "feature_count": 2176,
+  "feature_method": "Weighted EfficientNet-B0, ResNet-18 and DINOv2 embeddings with an RBF-kernel SVM",
+  "class_names": [
+    "damaged",
+    "empty",
+    "overripe",
+    "partially_ripe",
+    "ripe",
+    "unripe"
+  ],
+  "classification_report": {
+    "damaged": {
+      "precision": 0.8136363636363636,
+      "recall": 0.9808219178082191,
+      "f1-score": 0.8894409937888199,
+      "support": 365.0
+    },
+    "empty": {
+      "precision": 0.994535519125683,
+      "recall": 0.6546762589928058,
+      "f1-score": 0.789587852494577,
+      "support": 278.0
+    },
+    "overripe": {
+      "precision": 0.9441489361702128,
+      "recall": 0.9726027397260274,
+      "f1-score": 0.9581646423751687,
+      "support": 365.0
+    },
+    "partially_ripe": {
+      "precision": 0.7957244655581948,
+      "recall": 0.9178082191780822,
+      "f1-score": 0.8524173027989822,
+      "support": 365.0
+    },
+    "ripe": {
+      "precision": 0.9308510638297872,
+      "recall": 0.958904109589041,
+      "f1-score": 0.9446693657219973,
+      "support": 365.0
+    },
+    "unripe": {
+      "precision": 0.9739413680781759,
+      "recall": 0.8191780821917808,
+      "f1-score": 0.8898809523809523,
+      "support": 365.0
+    },
+    "accuracy": 0.8934854969091773,
+    "macro avg": {
+      "precision": 0.9088062860664029,
+      "recall": 0.8839985545809927,
+      "f1-score": 0.8873601849267496,
+      "support": 2103.0
+    },
+    "weighted avg": {
+      "precision": 0.9052597129441216,
+      "recall": 0.8934854969091773,
+      "f1-score": 0.8914049747135301,
+      "support": 2103.0
+    }
+  },
+  "dataset_images": 10000,
+  "class_counts": {
+    "damaged": 1827,
+    "overripe": 1827,
+    "partially_ripe": 1827,
+    "ripe": 1827,
+    "unripe": 1826,
+    "empty": 866
+  },
+  "source_counts": {
+    "ScienceDB 10.57760/sciencedb.j00001.00713 v2 crop": 4821,
+    "Mendeley 424y96m6sw v1": 4727,
+    "Zenodo 11114885 v1": 452
+  },
+  "split_counts": {
+    "train": 5909,
+    "test": 2103,
+    "validation": 1988
+  },
+  "training_images": 7897,
+  "test_images": 2103,
+  "split_protocol": "Recording groups stay within a single partition. The SVM was refit on training and validation images after model selection.",
+  "evaluation": "Validation accuracy selected the fusion weights and SVM settings, with macro F1 as a tie-breaker. The reported test score uses the historical project holdout.",
+  "limitations": "Recording groups are inferred. Multiple crops may depict the same bunch. Independent field performance and score calibration have not been established.",
+  "accuracy": 0.8934854969091773,
+  "macro_f1": 0.8873601849267496,
+  "balanced_accuracy": 0.8839985545809927,
+  "correct": 1879,
+  "samples": 2103,
+  "validation": {
+    "weights": [
+      0.45,
+      0.45,
+      0.1
+    ],
+    "gamma": 2.0,
+    "C": 10,
+    "accuracy": 0.9185110663983903,
+    "macro_f1": 0.925637176637328,
+    "balanced_accuracy": 0.9261646330813185
+  },
+  "benchmark": "Previously evaluated historical project holdout",
+  "target_reached": false
+}

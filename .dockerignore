@@ -1,0 +1,9 @@
+.git
+.venv*
+**/__pycache__
+**/*.pyc
+.streamlit/secrets.toml
+.env
+prediction_history.csv
+*.log
+verification_results.json
