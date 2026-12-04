@@ -11,3 +11,6 @@ Pillow==12.1.1
 matplotlib==3.10.8
 plotly==6.7.0
 threadpoolctl==3.6.0
+
+xgboost-cpu==3.2.0; platform_system == "Linux"
+xgboost==3.2.0; platform_system != "Linux"

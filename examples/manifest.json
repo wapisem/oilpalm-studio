@@ -13,7 +13,8 @@
     "split": "test",
     "target": 0,
     "predicted_label": "damaged",
-    "confidence": 0.7176423631820392
+    "confidence": 0.9626415,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Damaged/mendeley_Decayed187.jpg",
@@ -29,7 +30,8 @@
     "split": "test",
     "target": 0,
     "predicted_label": "damaged",
-    "confidence": 0.6728396632560657
+    "confidence": 0.94385725,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Damaged/mendeley_Decayed262.jpg",
@@ -45,7 +47,8 @@
     "split": "test",
     "target": 0,
     "predicted_label": "damaged",
-    "confidence": 0.7131009704014274
+    "confidence": 0.9698176,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Damaged/sciencedb_train_frame9kombinasi--294-_png.rf.68c5fd7fdf7180e02c29bdfa342625b3_obj02_c2.jpg",
@@ -61,7 +64,8 @@
     "split": "test",
     "target": 0,
     "predicted_label": "damaged",
-    "confidence": 0.6871937881650353
+    "confidence": 0.970791,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Empty/sciencedb_test_frame9kombinasi--101-_png.rf.ecc0992f76eaee9bd50ec3a37e023b7a_obj00_c0.jpg",
@@ -76,8 +80,9 @@
     "label": "empty",
     "split": "test",
     "target": 1,
-    "predicted_label": "damaged",
-    "confidence": 0.6604336985429223
+    "predicted_label": "overripe",
+    "confidence": 0.6367566,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Empty/sciencedb_test_frame9kombinasi--53-_png.rf.0d2e4b3df1d2d87af2c52abfd1b399fd_obj03_c0.jpg",
@@ -92,8 +97,9 @@
     "label": "empty",
     "split": "test",
     "target": 1,
-    "predicted_label": "empty",
-    "confidence": 0.6661865664529327
+    "predicted_label": "damaged",
+    "confidence": 0.84104794,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Empty/sciencedb_train_frame9kombinasi--201-_png.rf.dd9311fa3a9f3b31d5ba045a0be45acd_obj00_c0.jpg",
@@ -108,8 +114,9 @@
     "label": "empty",
     "split": "test",
     "target": 1,
-    "predicted_label": "damaged",
-    "confidence": 0.6542657460924566
+    "predicted_label": "empty",
+    "confidence": 0.7158527,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Empty/sciencedb_train_frame9kombinasi--62-_png.rf.979852dccf1300a2d2133db2a9b95ad4_obj02_c0.jpg",
@@ -125,7 +132,8 @@
     "split": "test",
     "target": 1,
     "predicted_label": "empty",
-    "confidence": 0.6869853702576015
+    "confidence": 0.96804583,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Overripe/mendeley_OverRipe0.jpg",
@@ -141,7 +149,8 @@
     "split": "test",
     "target": 2,
     "predicted_label": "overripe",
-    "confidence": 0.7115977689743462
+    "confidence": 0.9690159,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Overripe/mendeley_OverRipe168.jpg",
@@ -157,7 +166,8 @@
     "split": "test",
     "target": 2,
     "predicted_label": "overripe",
-    "confidence": 0.6635871472267401
+    "confidence": 0.3200301,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Overripe/mendeley_OverRipe248.jpg",
@@ -173,7 +183,8 @@
     "split": "test",
     "target": 2,
     "predicted_label": "overripe",
-    "confidence": 0.7074884003566535
+    "confidence": 0.9694537,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Overripe/sciencedb_train_frame9kombinasi--159-_png.rf.ddc93b6c125a8cc72c963be6c505b94a_obj01_c5.jpg",
@@ -189,7 +200,8 @@
     "split": "test",
     "target": 2,
     "predicted_label": "overripe",
-    "confidence": 0.6908378315033938
+    "confidence": 0.9697712,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Partially_Ripe/mendeley_PartiallyRipe1.jpg",
@@ -205,7 +217,8 @@
     "split": "test",
     "target": 3,
     "predicted_label": "partially_ripe",
-    "confidence": 0.671469186862192
+    "confidence": 0.941914,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Partially_Ripe/mendeley_PartiallyRipe1054.jpg",
@@ -221,7 +234,8 @@
     "split": "test",
     "target": 3,
     "predicted_label": "partially_ripe",
-    "confidence": 0.6783152235318858
+    "confidence": 0.9682248,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Partially_Ripe/mendeley_PartiallyRipe1137.jpg",
@@ -237,7 +251,8 @@
     "split": "test",
     "target": 3,
     "predicted_label": "partially_ripe",
-    "confidence": 0.6808334669322123
+    "confidence": 0.9679809,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Partially_Ripe/mendeley_PartiallyRipe549.jpg",
@@ -253,7 +268,8 @@
     "split": "test",
     "target": 3,
     "predicted_label": "partially_ripe",
-    "confidence": 0.6754997236673257
+    "confidence": 0.9683253,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Ripe/mendeley_FullyRipe1005.jpg",
@@ -269,7 +285,8 @@
     "split": "test",
     "target": 4,
     "predicted_label": "ripe",
-    "confidence": 0.6723911375601046
+    "confidence": 0.95466775,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Ripe/mendeley_FullyRipe1054.jpg",
@@ -285,7 +302,8 @@
     "split": "test",
     "target": 4,
     "predicted_label": "ripe",
-    "confidence": 0.6758058556590281
+    "confidence": 0.9699681,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Ripe/mendeley_FullyRipe1124.jpg",
@@ -301,7 +319,8 @@
     "split": "test",
     "target": 4,
     "predicted_label": "ripe",
-    "confidence": 0.6836877471702442
+    "confidence": 0.9693494,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Ripe/mendeley_FullyRipe511.jpg",
@@ -317,7 +336,8 @@
     "split": "test",
     "target": 4,
     "predicted_label": "ripe",
-    "confidence": 0.6700692250811349
+    "confidence": 0.9662448,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Ripe/zenodo_train_TrainRipe(19).JPG",
@@ -333,7 +353,8 @@
     "split": "test",
     "target": 4,
     "predicted_label": "ripe",
-    "confidence": 0.6940608698530836
+    "confidence": 0.96160287,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Unripe/mendeley_Immature103.jpg",
@@ -349,7 +370,8 @@
     "split": "test",
     "target": 5,
     "predicted_label": "unripe",
-    "confidence": 0.7049734098137825
+    "confidence": 0.97082,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Unripe/mendeley_Immature18.jpg",
@@ -365,7 +387,8 @@
     "split": "test",
     "target": 5,
     "predicted_label": "unripe",
-    "confidence": 0.6979581506572923
+    "confidence": 0.96746284,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Unripe/mendeley_Immature25.jpg",
@@ -381,7 +404,8 @@
     "split": "test",
     "target": 5,
     "predicted_label": "unripe",
-    "confidence": 0.6971608099995987
+    "confidence": 0.97067183,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   },
   {
     "relative_path": "Unripe/sciencedb_train_frame9kombinasi--345-_png.rf.a5dfdd78931564a3e20d4089c952857f_obj00_c4.jpg",
@@ -397,6 +421,7 @@
     "split": "test",
     "target": 5,
     "predicted_label": "unripe",
-    "confidence": 0.6703197689792563
+    "confidence": 0.8654565,
+    "model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
   }
 ]

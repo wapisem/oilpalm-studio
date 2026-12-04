@@ -1,0 +1,29 @@
+{
+  "same_test_hashes_and_labels": true,
+  "svm": {
+    "accuracy": 0.8934854969091773,
+    "correct": 1879,
+    "macro_f1": 0.8873601849267496
+  },
+  "xgboost": {
+    "accuracy": 0.8825487398953875,
+    "macro_f1": 0.8774588389740586,
+    "balanced_accuracy": 0.8742107683716042,
+    "correct": 1856,
+    "samples": 2103,
+    "validation": {
+      "trial": 6,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "reg_lambda": 10,
+      "rounds": 78,
+      "accuracy": 0.8903420523138833,
+      "macro_f1": 0.8914464397069781,
+      "balanced_accuracy": 0.891268058986451,
+      "seconds": 12.58
+    },
+    "benchmark": "Previously evaluated historical project holdout",
+    "target_reached": false
+  },
+  "accuracy_difference_percentage_points": -1.0936757013789822
+}

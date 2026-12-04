@@ -11,6 +11,16 @@
     "models/ripeness_fusion_v1/classification_report.csv": "abf3e3820ab66898a8837f04ec949305d016170d4da301d9a1bd144107781316",
     "models/ripeness_fusion_v1/fusion_model.joblib": "c1d2f6be1b6353db3ecf4413b05455696637d1c264b8a341f92e2da9ea5ef28b",
     "models/ripeness_fusion_v1/test_predictions.csv": "59219efbfd9576af7520a75a9a57c0581878ff2953c9752b24124756c3ca506d",
-    "models/ripeness_fusion_v1/training_report.json": "e753e0b76402c1a6850a5eacff3bc9d72f43325acb2ed332e15533a53b289a92"
-  }
+    "models/ripeness_fusion_v1/training_report.json": "e753e0b76402c1a6850a5eacff3bc9d72f43325acb2ed332e15533a53b289a92",
+    "models/ripeness_xgboost_v1/xgboost_model.ubj": "9fd80c5d3b9620792d15e8f60f74133292b2ed7830ffb919f365ff64662963a7",
+    "models/ripeness_xgboost_v1/feature_spec.json": "ec3a123b617ab4562047feffcd2738c10f28f9973df11e7a7240d2e40fd3ca39",
+    "models/ripeness_xgboost_v1/training_report.json": "e0218cce1974265796cd751635ff505ce59073af3e1a488a911e6a7a12145d90",
+    "models/ripeness_xgboost_v1/classification_report.csv": "c2c4ad08fecc9c813beff8c35ab99b298072e692eee88b792bb09db2f0aad1e2",
+    "models/ripeness_xgboost_v1/test_predictions.csv": "4434ce761ee886ce08bf9580de330ac13fe1ae62480717a0c3936323e6a2ee2c",
+    "models/ripeness_xgboost_v1/protocol.json": "a05850de443a6ce43a11fbfc37f1c7dd317f12285525ea2266e3a872421c9531",
+    "models/ripeness_xgboost_v1/selection.json": "9d330d6e42202367b90cc31c51e5d63819b9a15ecb39c60c1b2f49495da4821d",
+    "models/ripeness_xgboost_v1/comparison.json": "6b7bc55a735bae694a93844b69c2fdd8fa2a4fd87b153559a53b1c9d4945e2bf"
+  },
+  "active_classifier": "Deep feature fusion XGBoost",
+  "active_model_version": "Ripeness_XGBoost_Fusion_2026-12-03"
 }

@@ -354,7 +354,7 @@ def batch_photos():
 
 
 def training_results():
-    heading('05', 'Training results', 'Feature fusion SVM evaluated on the historical project test set.')
+    heading('05', 'Training results', 'Deep feature fusion XGBoost evaluated on the historical project test set.')
     cols = st.columns(3)
     with cols[0]: metric('Held-out accuracy', f'{meta["accuracy"]:.2%}', f'{meta["test_images"]:,} test samples', 'activity')
     with cols[1]: metric('Macro F1', f'{meta["macro_f1"]:.3f}', 'Equal-weight performance across six grades', 'scan-line')
@@ -382,6 +382,8 @@ def training_results():
     st.write(meta['split_protocol'])
     st.write(meta['evaluation'])
     st.caption(meta['feature_method'])
+    selection = meta['validation']
+    st.write(f'**Validation accuracy:** {selection["accuracy"]:.2%} · **Boosting rounds:** {selection["rounds"]} · **Maximum tree depth:** {selection["max_depth"]} · **Learning rate:** {selection["learning_rate"]}')
     st.dataframe(report, width='stretch')
     st.markdown('### Where grades get confused.')
     tests = evaluation_samples((MODEL_DIR / 'test_predictions.csv').stat().st_mtime_ns)
@@ -475,13 +477,14 @@ with tabs[PAGES.index(current)]:
         flowchart(meta)
         st.caption('Offline training produces the saved bundle used by live inference. The website does not train on uploaded photos.')
         st.download_button('Download workflow explanation', flow_markdown(meta).encode('utf-8'), 'oilpalm_studio_workflow.md', 'text/markdown')
-        chart = APP / 'assets/project_flowchart.png'
-        if chart.exists():
-            st.image(str(chart), caption='Earlier six-grade and colour workflow. The live workflow above also includes the fruit-bunch input check.', width='stretch')
-        for extension, mime in [('png', 'image/png'), ('svg', 'image/svg+xml'), ('pdf', 'application/pdf'), ('mmd', 'text/plain')]:
-            path = APP / f'assets/project_flowchart.{extension}'
-            if path.exists():
-                st.download_button(f'Download earlier flowchart {extension.upper()}', path.read_bytes(), path.name, mime)
+        with st.expander('Historical baseline diagram: 700 calculated features'):
+            chart = APP / 'assets/project_flowchart.png'
+            if chart.exists():
+                st.image(str(chart), caption='Historical baseline: 700 calculated features. The current workflow above uses 2,176 learned features and XGBoost.', width='stretch')
+            for extension, mime in [('png', 'image/png'), ('svg', 'image/svg+xml'), ('pdf', 'application/pdf'), ('mmd', 'text/plain')]:
+                path = APP / f'assets/project_flowchart.{extension}'
+                if path.exists():
+                    st.download_button(f'Download earlier flowchart {extension.upper()}', path.read_bytes(), path.name, mime)
 
 appearance()
-st.html('<footer class="studio-footer"><strong>OilPalm Studio · Project II</strong><span>Research prototype · Confirm harvest decisions in the field</span></footer>')
+st.html('<footer class="studio-footer"><div class="studio-footer-identity"><strong>OilPalm Studio · Project II</strong><span>WAFIUDDIN BIN WAHIB B122320148</span><span>BACHELOR DEGREE PROJECT</span><span>UNIVERSITI TEKNIKAL MALAYSIA MELAKA</span></div><span>Research prototype · Confirm harvest decisions in the field</span></footer>')

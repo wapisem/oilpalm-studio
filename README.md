@@ -7,13 +7,16 @@ Use Python **3.14**, matching the source model environment. The complete pinned
 ## What is included
 
 - The current field-notebook dashboard, local fonts/icons and flowchart assets.
-- The unchanged fusion SVM and EfficientNet-B0, ResNet18 and DINOv2 backbones.
+- The XGBoost final classifier and unchanged EfficientNet-B0, ResNet18 and DINOv2 backbones.
+- The historical fusion SVM artifacts, retained for comparison and rollback; runtime uses XGBoost.
 - The separate fruit-bunch input-check model and colour-reference profiles.
 - Evaluation reports and 25 photographs needed for the gallery, demonstrations and verification.
 - Pinned DINOv2 architecture source under `vendor/dinov2`, with licenses and hash provenance.
 
 No model downloads, home-folder cache or original project directory are required
-at runtime. No training runs on startup. Historical test accuracy remains 89.3485%.
+at runtime. No training runs on startup. The XGBoost historical test accuracy is 88.2549% (1856/2103); validation accuracy is 89.0342%.
+Scores use XGBoost multi:softprob; calibration and independent field performance have not been established.
+The previous SVM result is 89.3485%; it is not the XGBoost result. Linux uses the smaller xgboost-cpu wheel.
 The full training dataset, virtual environments, thesis, backups and the owner's
 prediction history are not included.
 
@@ -36,10 +39,11 @@ python -m venv .venv
 
 On Linux, use `.venv/bin/python` instead of `.venv\Scripts\python.exe`.
 
-## Later: GitHub and Streamlit Community Cloud
+## GitHub and Streamlit Community Cloud
 
-This preparation does not publish anything. Create the GitHub repository using
-the contents of this folder, not the entire university project.
+This local model update does not publish changes. The existing repository is
+`wapisem/oilpalm-studio`. Review and push this folder to update the public app;
+do not upload the entire university project.
 
 Large model files are configured for Git LFS in `.gitattributes`. Install Git LFS
 before adding files, run `git lfs install` inside this folder, and then commit/push

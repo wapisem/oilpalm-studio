@@ -1,0 +1,121 @@
+{
+  "created": "2026-12-03T23:50:54.264435",
+  "classifier": "XGBoost multi:softprob",
+  "feature_count": 2176,
+  "feature_blocks": [
+    [
+      "efficientnet_b0",
+      "efficientnet_b0_finetuned_learned"
+    ],
+    [
+      "resnet18",
+      "resnet18_finetuned_learned"
+    ],
+    [
+      "dinov2_vits14",
+      "dinov2_vits14_frozen"
+    ]
+  ],
+  "normalization": "L2 per block, then concatenate; no SVM weights",
+  "view_averaging": "Original plus horizontal flip, averaged before normalization",
+  "frozen_backbones": {
+    "efficientnet_b0_finetuned_learned_backbone.pt": "4e84cc0a9fdf62aeba06df46eee8f6dc7ed4465debfa33de523d8b5c632dbc18",
+    "resnet18_finetuned_learned_backbone.pt": "50d0713c0b5aff1ca51005c43f1269a66a6277e8e946d561036596f36e9710e8",
+    "dinov2_vits14_frozen_backbone.pt": "6b5a0db9e8ef4094aafbb1142235e65ac37d94187847e635f93a86d646c6064a"
+  },
+  "split_manifest_sha256": "b2ed8faadeab5b32b94d84090d44724fc166f95503e7a21b5fff8a37e37800c4",
+  "development_signature": "8201dbc3dd6175cfea0641793e5dd14831a8273b370042599e1338e199545ab8",
+  "initial_training": 5909,
+  "validation": 1988,
+  "historical_test": 2103,
+  "selection": "Validation accuracy, then macro F1; ties retain the earlier trial.",
+  "boosting_rounds": "Up to 1200; early stop after 60 rounds without validation mlogloss improvement.",
+  "final_refit": "Refit on 7897 development samples using the selected number of boosting rounds.",
+  "test_policy": "No test features or predictions during selection. Historical benchmark, previously inspected in other experiments.",
+  "trials": [
+    {
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "reg_lambda": 3
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "reg_lambda": 10
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "reg_lambda": 3
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "reg_lambda": 10
+    },
+    {
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "reg_lambda": 3
+    },
+    {
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "reg_lambda": 10
+    },
+    {
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "reg_lambda": 3
+    },
+    {
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "reg_lambda": 10
+    },
+    {
+      "max_depth": 7,
+      "learning_rate": 0.05,
+      "reg_lambda": 3
+    },
+    {
+      "max_depth": 7,
+      "learning_rate": 0.05,
+      "reg_lambda": 10
+    },
+    {
+      "max_depth": 7,
+      "learning_rate": 0.1,
+      "reg_lambda": 3
+    },
+    {
+      "max_depth": 7,
+      "learning_rate": 0.1,
+      "reg_lambda": 10
+    }
+  ],
+  "seed": 42,
+  "xgboost": "3.2.0",
+  "python": "3.14.0",
+  "fixed_parameters": {
+    "objective": "multi:softprob",
+    "num_class": 6,
+    "tree_method": "hist",
+    "device": "cuda",
+    "max_bin": 128,
+    "subsample": 0.9,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 2,
+    "reg_alpha": 0.05,
+    "eval_metric": "mlogloss",
+    "seed": 42,
+    "nthread": 4
+  },
+  "validation_sample_weight": "None; evaluate natural validation distribution",
+  "training_sample_weight": "sklearn compute_sample_weight balanced, recalculated for the final development refit",
+  "cpu_evaluation": "All 2103 historical test samples are decoded and evaluated through CPU backbones and CPU XGBoost.",
+  "source_sha256": {
+    "ripeness_xgboost.py": "d13a14f2c93f95c888e3631564f4c499d542fbe75d50556cd30d974e5171e204",
+    "train_ripeness_xgboost_fusion.py": "8ed3d41c74540e743a3a116be683fb3118f7be635e032477a77838f126f6523e"
+  }
+}

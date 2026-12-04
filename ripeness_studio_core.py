@@ -19,12 +19,12 @@ from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image, UnidentifiedImageError
 
 from fruit_domain import require_fruit_bunch
-from ripeness_fusion import FUSION_DIR, BACKBONE_DIR, BLOCKS, load_fusion, predict_grades
+from ripeness_xgboost import MODEL_DIR, BACKBONE_DIR, BLOCKS, load_xgboost, predict_grades
 
 APP = Path(__file__).resolve().parent
-MODEL_DIR = APP / 'models/ripeness_fusion_v1'
 COLOUR_PROFILES = APP / 'models/ripeness_10k/colour_profiles.json'
-FUSION_ARTIFACTS = (FUSION_DIR / 'fusion_model.joblib', MODEL_DIR / 'training_report.json',
+FUSION_ARTIFACTS = (MODEL_DIR / 'xgboost_model.ubj', MODEL_DIR / 'feature_spec.json',
+                    MODEL_DIR / 'training_report.json',
                     *(BACKBONE_DIR / (prefix + '_backbone.pt') for _, prefix in BLOCKS))
 DATASET = APP / 'examples'
 HISTORY = APP / 'prediction_history.csv'
@@ -39,7 +39,7 @@ def pretty_label(label):
 
 
 def load_bundle():
-    bundle = load_fusion()
+    bundle = load_xgboost()
     bundle['metadata'] = json.loads((MODEL_DIR / 'training_report.json').read_text(encoding='utf-8'))
     return bundle
 

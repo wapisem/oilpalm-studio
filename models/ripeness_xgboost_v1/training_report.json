@@ -1,0 +1,108 @@
+{
+  "version": "Ripeness_XGBoost_Fusion_2026-12-03",
+  "model": "Deep feature fusion XGBoost",
+  "feature_count": 2176,
+  "feature_method": "L2-normalized EfficientNet-B0, ResNet-18 and frozen DINOv2 embeddings; XGBoost final classifier.",
+  "class_names": [
+    "damaged",
+    "empty",
+    "overripe",
+    "partially_ripe",
+    "ripe",
+    "unripe"
+  ],
+  "classification_report": {
+    "damaged": {
+      "precision": 0.8502415458937198,
+      "recall": 0.9643835616438357,
+      "f1-score": 0.9037227214377407,
+      "support": 365.0
+    },
+    "empty": {
+      "precision": 0.9946808510638298,
+      "recall": 0.6726618705035972,
+      "f1-score": 0.8025751072961373,
+      "support": 278.0
+    },
+    "overripe": {
+      "precision": 0.8959390862944162,
+      "recall": 0.9671232876712329,
+      "f1-score": 0.930171277997365,
+      "support": 365.0
+    },
+    "partially_ripe": {
+      "precision": 0.7710280373831776,
+      "recall": 0.9041095890410958,
+      "f1-score": 0.832282471626734,
+      "support": 365.0
+    },
+    "ripe": {
+      "precision": 0.9131578947368421,
+      "recall": 0.9506849315068493,
+      "f1-score": 0.9315436241610738,
+      "support": 365.0
+    },
+    "unripe": {
+      "precision": 0.959866220735786,
+      "recall": 0.7863013698630137,
+      "f1-score": 0.8644578313253012,
+      "support": 365.0
+    },
+    "accuracy": 0.8825487398953875,
+    "macro avg": {
+      "precision": 0.897485606017962,
+      "recall": 0.8742107683716042,
+      "f1-score": 0.8774588389740586,
+      "support": 2103.0
+    },
+    "weighted avg": {
+      "precision": 0.8934646900317562,
+      "recall": 0.8825487398953875,
+      "f1-score": 0.8805567394286373,
+      "support": 2103.0
+    }
+  },
+  "dataset_images": 10000,
+  "class_counts": {
+    "damaged": 1827,
+    "overripe": 1827,
+    "partially_ripe": 1827,
+    "ripe": 1827,
+    "unripe": 1826,
+    "empty": 866
+  },
+  "source_counts": {
+    "ScienceDB 10.57760/sciencedb.j00001.00713 v2 crop": 4821,
+    "Mendeley 424y96m6sw v1": 4727,
+    "Zenodo 11114885 v1": 452
+  },
+  "split_counts": {
+    "train": 5909,
+    "test": 2103,
+    "validation": 1988
+  },
+  "training_images": 7897,
+  "test_images": 2103,
+  "split_protocol": "Original recording groups retained. Settings selected using 5909 training and 1988 validation samples; final XGBoost refit on all 7897 development embeddings.",
+  "evaluation": "Twelve XGBoost configurations selected by validation accuracy, then macro F1. Boosting rounds selected by validation mlogloss early stopping. CPU inference evaluated on the historical project holdout after selection.",
+  "limitations": "Historical test reused across project experiments; source-dependent labels and inferred recording groups. Field performance and probability calibration have not been established.",
+  "probability_method": "XGBoost multi:softprob; probability calibration has not been evaluated.",
+  "accuracy": 0.8825487398953875,
+  "macro_f1": 0.8774588389740586,
+  "balanced_accuracy": 0.8742107683716042,
+  "correct": 1856,
+  "samples": 2103,
+  "validation": {
+    "trial": 6,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "reg_lambda": 10,
+    "rounds": 78,
+    "accuracy": 0.8903420523138833,
+    "macro_f1": 0.8914464397069781,
+    "balanced_accuracy": 0.891268058986451,
+    "seconds": 12.58
+  },
+  "benchmark": "Previously evaluated historical project holdout",
+  "target_reached": false
+}

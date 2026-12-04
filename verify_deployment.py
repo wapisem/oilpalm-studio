@@ -16,6 +16,7 @@ sys.dont_write_bytecode = True
 import numpy as np
 import pandas as pd
 import torch
+import xgboost as xgb
 from streamlit.proto.Common_pb2 import FileURLs
 from streamlit.runtime.uploaded_file_manager import UploadedFile, UploadedFileRec
 from streamlit.testing.v1 import AppTest
@@ -45,7 +46,7 @@ def run():
         raise AssertionError('Runtime attempted an outbound network connection.')
 
     result = {'passed': False, 'python': platform.python_version(), 'platform': platform.system(),
-              'torch': torch.__version__, 'device': 'cpu'}
+              'torch': torch.__version__, 'xgboost': xgb.__version__, 'device': 'cpu'}
     try:
         with tempfile.TemporaryDirectory(prefix='oilpalm-offline-') as directory:
             work = Path(directory)
@@ -60,7 +61,17 @@ def run():
                 artifact_paths = [*FUSION_ARTIFACTS, *(APP / 'models/fruit_domain_v1').glob('*')]
                 before = {p.relative_to(APP).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                           for p in artifact_paths if p.is_file()}
+                expected = json.loads((APP / 'artifact_manifest.json').read_text())['model_sha256']
+                for name, digest in expected.items():
+                    assert hashlib.sha256((APP / name).read_bytes()).hexdigest() == digest, name
                 bundle = load_bundle()
+                assert isinstance(bundle['classifier'], xgb.XGBClassifier)
+                assert bundle['classifier'].n_features_in_ == 2176
+                config = json.loads(bundle['classifier'].get_booster().save_config())
+                assert config['learner']['gradient_booster']['name'] == 'gbtree'
+                assert config['learner']['generic_param']['device'] == 'cpu'
+                assert 'XGBoost' in bundle['metadata']['model']
+                assert 'reference' not in bundle, 'The active grader must not load an SVM reference set.'
                 predictions = pd.read_csv(MODEL_DIR / 'test_predictions.csv')
                 count = 0
                 for grade in GRADES:
@@ -152,6 +163,8 @@ def run():
                 assert before == after
                 assert not outbound_attempts
                 result.update(passed=True, golden_predictions=count, pages=PAGES,
+                    classifier_type=type(bundle['classifier']).__name__,
+                    model_version=bundle['metadata']['version'],
                     six_demonstrations=True, single_and_batch_uploads=True, colour_and_pdf_exports=True,
                     invalid_image_handling=True, custom_background=True, protected_artifacts_unchanged=True,
                     shared_history_disabled=True, empty_torch_cache=True, outbound_connections=0,

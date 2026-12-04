@@ -1,0 +1,48 @@
+{
+  "classes": [
+    "damaged",
+    "empty",
+    "overripe",
+    "partially_ripe",
+    "ripe",
+    "unripe"
+  ],
+  "blocks": [
+    [
+      "efficientnet_b0",
+      "efficientnet_b0_finetuned_learned"
+    ],
+    [
+      "resnet18",
+      "resnet18_finetuned_learned"
+    ],
+    [
+      "dinov2_vits14",
+      "dinov2_vits14_frozen"
+    ]
+  ],
+  "feature_count": 2176,
+  "block_dimensions": [
+    1280,
+    512,
+    384
+  ],
+  "normalization": "L2 per block, then concatenate",
+  "backbone_sha256": {
+    "efficientnet_b0_finetuned_learned_backbone.pt": "4e84cc0a9fdf62aeba06df46eee8f6dc7ed4465debfa33de523d8b5c632dbc18",
+    "resnet18_finetuned_learned_backbone.pt": "50d0713c0b5aff1ca51005c43f1269a66a6277e8e946d561036596f36e9710e8",
+    "dinov2_vits14_frozen_backbone.pt": "6b5a0db9e8ef4094aafbb1142235e65ac37d94187847e635f93a86d646c6064a"
+  },
+  "classifier": "XGBoost",
+  "selection": {
+    "trial": 6,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "reg_lambda": 10,
+    "rounds": 78,
+    "accuracy": 0.8903420523138833,
+    "macro_f1": 0.8914464397069781,
+    "balanced_accuracy": 0.891268058986451,
+    "seconds": 12.58
+  }
+}

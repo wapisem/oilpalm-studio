@@ -133,6 +133,7 @@ img { max-width: 100%; }
 .slide-counter { text-align: center; font-size: .8rem; padding: .5rem; }
 .slide-counter strong { display: block; }
 .studio-footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--forest); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; color: var(--muted); font-size: .76rem; line-height: 1.6; }
+.studio-footer-identity { display: grid; gap: .15rem; flex: 1 1 22rem; min-width: 0; overflow-wrap: anywhere; }
 @media (min-width: 680px) {
   [data-testid="stMainBlockContainer"] { padding-right: 2rem; padding-left: 2rem; }
   .hero-editorial { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 2rem; padding: 2rem 0; }
